@@ -2,6 +2,22 @@
 export default {
   content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
   theme: {
+    // Custom screens — adds `xs` for tiny phones (≤360px) and `3xl` for ultrawide.
+    // Tailwind defaults: sm 640 / md 768 / lg 1024 / xl 1280 / 2xl 1536.
+    screens: {
+      xs: '380px',
+      sm: '640px',
+      md: '768px',
+      lg: '1024px',
+      xl: '1280px',
+      '2xl': '1536px',
+      '3xl': '1920px',
+      // Orientation + capability queries
+      tall: { raw: '(min-height: 800px)' },
+      short: { raw: '(max-height: 640px)' },
+      touch: { raw: '(hover: none) and (pointer: coarse)' },
+      mouse: { raw: '(hover: hover) and (pointer: fine)' },
+    },
     extend: {
       fontFamily: {
         display: ['"Baloo Bhai 2"', 'Poppins', 'sans-serif'],

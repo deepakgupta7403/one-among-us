@@ -6,11 +6,11 @@ export default function Scoreboard({ room, youId }) {
   const max = players[0]?.score || 1;
 
   return (
-    <div className="rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 p-4 sm:p-6">
-      <h3 className="font-display font-bold text-xl text-white mb-4 flex items-center gap-2">
+    <div className="rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 p-4 sm:p-6 lg:p-8">
+      <h3 className="font-display font-bold text-xl lg:text-2xl text-white mb-4 flex items-center gap-2">
         🏆 Scoreboard
       </h3>
-      <div className="space-y-3">
+      <div className="space-y-2 sm:space-y-3 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0 2xl:grid-cols-3">
         {players.map((p, idx) => {
           const score = p.score || 0;
           const ratio = max > 0 ? score / max : 0;

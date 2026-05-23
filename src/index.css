@@ -5,6 +5,9 @@
 @layer base {
   :root {
     color-scheme: dark;
+    /* Fluid base font size: scales smoothly between 14px (small phone)
+       and 18px (large monitor). Pages can still override per-section. */
+    font-size: clamp(14px, 0.875rem + 0.25vw, 18px);
   }
   html,
   body,
@@ -15,8 +18,37 @@
     @apply bg-ink-950 text-white font-sans antialiased;
     -webkit-font-smoothing: antialiased;
     overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+    /* Hard guard against accidental horizontal scrolling on phones.
+       Anything wider than the viewport should wrap or scroll its own
+       container, never the page. */
+    overflow-x: hidden;
   }
-  /* Custom scrollbar */
+  /* Use dynamic viewport units when available so iOS Safari's address bar
+     doesn't crop the bottom 56px of full-height layouts. */
+  .min-h-screen {
+    min-height: 100dvh;
+  }
+  /* Prevent word/url chunks from forcing horizontal overflow. */
+  h1, h2, h3, p, span, button, a, input {
+    overflow-wrap: anywhere;
+  }
+  /* Inputs default to 100% width on small screens (iOS quirk fix). */
+  input, textarea {
+    max-width: 100%;
+  }
+
+  /* Touch-friendly tap targets: enforce a 44×44 minimum on coarse pointers
+     (phones/tablets). Mouse users keep the original sizes. */
+  @media (hover: none) and (pointer: coarse) {
+    button,
+    [role='button'],
+    a {
+      min-height: 44px;
+    }
+  }
+
+  /* Scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -28,10 +60,57 @@
   ::-webkit-scrollbar-track {
     background: transparent;
   }
-  /* Selection */
   ::selection {
     background: rgba(168, 85, 247, 0.5);
     color: #fff;
+  }
+
+  /* On very small phones (iPhone SE etc.), tighten things up. */
+  @media (max-width: 360px) {
+    h1,
+    h2 {
+      letter-spacing: -0.01em;
+    }
+  }
+
+  /* On tablets in portrait, keep two-column layouts but pad more. */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .container-app {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  /* Laptops + desktops: bigger reading width and roomier components. */
+  @media (min-width: 1024px) {
+    .container-app {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Large monitors / ultrawide: cap content but make hero typography sing. */
+  @media (min-width: 1536px) {
+    .container-app {
+      padding-inline: 3rem;
+    }
+  }
+
+  /* Honor users who prefer reduced motion — turn off our heavier animations. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  /* Landscape phones (e.g. iPhone in landscape) — compress vertical padding. */
+  @media (max-height: 480px) and (orientation: landscape) {
+    main,
+    .pb-safe {
+      padding-block: 0.5rem !important;
+    }
   }
 }
 
@@ -42,8 +121,53 @@
   .text-stroke {
     -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
   }
-  /* Safe-area aware bottom padding for mobile */
+
+  /* Safe-area aware bottom padding for mobile (iOS home indicator). */
   .pb-safe {
     padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+  }
+  .pt-safe {
+    padding-top: max(env(safe-area-inset-top), 0.5rem);
+  }
+  .px-safe {
+    padding-left: max(env(safe-area-inset-left), 1rem);
+    padding-right: max(env(safe-area-inset-right), 1rem);
+  }
+
+  /* Standard responsive container — phone → ultrawide.
+     Use as `class="container-app"` on any page-level wrapper. */
+  .container-app {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1rem;
+    max-width: 100%;
+  }
+  @media (min-width: 640px) {
+    .container-app { max-width: 640px; }
+  }
+  @media (min-width: 768px) {
+    .container-app { max-width: 768px; }
+  }
+  @media (min-width: 1024px) {
+    .container-app { max-width: 960px; }
+  }
+  @media (min-width: 1280px) {
+    .container-app { max-width: 1100px; }
+  }
+  @media (min-width: 1536px) {
+    .container-app { max-width: 1200px; }
+  }
+
+  /* Fluid hero text — scales from phone to ultrawide without breakpoints. */
+  .text-fluid-hero {
+    font-size: clamp(2.5rem, 6vw + 1rem, 6rem);
+    line-height: 1;
+  }
+  .text-fluid-h1 {
+    font-size: clamp(1.75rem, 3vw + 1rem, 3rem);
+    line-height: 1.1;
+  }
+  .text-fluid-body {
+    font-size: clamp(0.95rem, 0.5vw + 0.85rem, 1.125rem);
   }
 }

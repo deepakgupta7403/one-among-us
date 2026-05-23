@@ -83,15 +83,15 @@ function ActiveGame({ code, room, user }) {
   }
 
   return (
-    <div className="min-h-screen px-4 py-5 sm:py-8 max-w-3xl mx-auto pb-24">
-      <div className="flex items-center justify-between mb-4 gap-2">
+    <div className="min-h-screen px-safe py-4 xs:py-5 sm:py-8 lg:py-10 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto pb-28 lg:pb-32">
+      <div className="flex items-center justify-between mb-4 gap-2 min-w-0">
         <button
           onClick={handleLeave}
-          className="text-sm text-white/60 hover:text-white px-3 py-1.5 rounded-full bg-white/5 border border-white/10"
+          className="shrink-0 text-xs xs:text-sm text-white/60 hover:text-white px-2.5 xs:px-3 py-1.5 rounded-full bg-white/5 border border-white/10"
         >
           ← Leave
         </button>
-        <div className="text-xs uppercase tracking-widest text-white/40 text-right">
+        <div className="text-[10px] xs:text-xs uppercase tracking-widest text-white/40 text-right truncate min-w-0">
           Round {room.round} • {room.settings?.pack}
         </div>
       </div>
@@ -210,8 +210,10 @@ function ActiveGame({ code, room, user }) {
         )}
       </AnimatePresence>
 
-      <div className="fixed bottom-3 inset-x-0 px-4 pb-safe">
-        <ReactionBar code={code} uid={user?.uid} />
+      <div className="fixed bottom-3 inset-x-0 px-4 pb-safe pointer-events-none">
+        <div className="max-w-2xl lg:max-w-3xl mx-auto pointer-events-auto">
+          <ReactionBar code={code} uid={user?.uid} />
+        </div>
       </div>
 
       <FloatingReactions room={room} />
@@ -238,13 +240,13 @@ function YourRoleCard({ role, word, packName, specials, isMrMeme }) {
     : 'text-emerald-300';
 
   return (
-    <GlowCard className="p-5 sm:p-6 mb-4 text-center" animated>
-      <div className="text-xs uppercase tracking-widest text-white/60 mb-2">
+    <GlowCard className="p-4 xs:p-5 sm:p-6 mb-4 text-center overflow-hidden" animated>
+      <div className="text-[10px] xs:text-xs uppercase tracking-widest text-white/60 mb-2 truncate">
         {packName ? `${packName} • ` : ''}Your role
       </div>
       <button
         onClick={() => setRevealed((r) => !r)}
-        className="relative w-full min-h-[90px] flex items-center justify-center"
+        className="relative w-full min-h-[80px] xs:min-h-[90px] flex items-center justify-center"
       >
         <AnimatePresence mode="wait">
           {revealed ? (
@@ -254,15 +256,17 @@ function YourRoleCard({ role, word, packName, specials, isMrMeme }) {
               animate={{ rotateY: 0, opacity: 1 }}
               exit={{ rotateY: -90, opacity: 0 }}
               transition={{ duration: 0.35 }}
-              className="flex flex-col items-center gap-1"
+              className="flex flex-col items-center gap-1 w-full px-2"
             >
-              <div className={`text-sm font-display font-bold ${roleColor}`}>{roleLabel}</div>
+              <div className={`text-xs xs:text-sm font-display font-bold ${roleColor}`}>
+                {roleLabel}
+              </div>
               {isMW ? (
-                <div className="font-display font-extrabold text-3xl sm:text-4xl text-white/70 italic">
+                <div className="font-display font-extrabold text-2xl xs:text-3xl sm:text-4xl text-white/70 italic break-words">
                   no word — bluff it 🥷
                 </div>
               ) : (
-                <div className="font-display font-extrabold text-4xl sm:text-5xl bg-desi-grad bg-clip-text text-transparent">
+                <div className="font-display font-extrabold text-3xl xs:text-4xl sm:text-5xl bg-desi-grad bg-clip-text text-transparent break-words leading-tight max-w-full">
                   {word}
                 </div>
               )}
@@ -274,7 +278,7 @@ function YourRoleCard({ role, word, packName, specials, isMrMeme }) {
               animate={{ rotateY: 0, opacity: 1 }}
               exit={{ rotateY: -90, opacity: 0 }}
               transition={{ duration: 0.35 }}
-              className="font-display font-bold text-2xl text-white/70"
+              className="font-display font-bold text-lg xs:text-xl sm:text-2xl text-white/70 px-2"
             >
               👁️ Tap to reveal your role
             </motion.div>
@@ -379,13 +383,13 @@ function CluePhase({ code, room, user, players, youAreHost }) {
 
   return (
     <div className="space-y-4">
-      <GlowCard className="p-4 sm:p-5">
-        <div className="flex items-center justify-between mb-3">
-          <div className="text-sm text-white/70">
-            <span className="text-xs uppercase tracking-widest text-white/40 block">
-              Speaking now {isMeme && '🤡 (gestures only!)'}
+      <GlowCard className="p-3 xs:p-4 sm:p-5">
+        <div className="flex items-center justify-between gap-2 mb-3 min-w-0">
+          <div className="min-w-0 flex-1 text-sm text-white/70">
+            <span className="text-[10px] xs:text-xs uppercase tracking-widest text-white/40 block truncate">
+              Speaking now {isMeme && '🤡'}
             </span>
-            <span className="font-display font-bold text-white text-lg">
+            <span className="font-display font-bold text-white text-base xs:text-lg block truncate">
               {current?.emoji} {current?.name || '...'}
             </span>
           </div>
@@ -397,7 +401,7 @@ function CluePhase({ code, room, user, players, youAreHost }) {
         </div>
 
         {isYourTurn && !youSubmitted && (
-          <div className="flex gap-2">
+          <div className="flex flex-col xs:flex-row gap-2">
             <input
               value={text}
               onChange={(e) => setText(e.target.value.slice(0, 40))}
@@ -405,15 +409,15 @@ function CluePhase({ code, room, user, players, youAreHost }) {
                 isMW
                   ? 'Bluff something plausible...'
                   : isMeme
-                  ? 'Type a gesture description... 🤡'
+                  ? 'Gesture description... 🤡'
                   : 'One-word clue...'
               }
               maxLength={40}
               onKeyDown={(e) => e.key === 'Enter' && send()}
-              className="flex-1 bg-ink-800 border border-white/10 rounded-2xl px-4 py-3 text-white placeholder-white/30 focus:border-neon-orange focus:outline-none focus:ring-2 focus:ring-neon-orange/40"
+              className="min-w-0 flex-1 bg-ink-800 border border-white/10 rounded-2xl px-3 sm:px-4 py-3 text-white placeholder-white/30 focus:border-neon-orange focus:outline-none focus:ring-2 focus:ring-neon-orange/40"
               autoFocus
             />
-            <Button onClick={send} disabled={!text.trim()}>
+            <Button onClick={send} disabled={!text.trim()} className="shrink-0">
               Send →
             </Button>
           </div>
@@ -432,7 +436,7 @@ function CluePhase({ code, room, user, players, youAreHost }) {
 
       <div>
         <div className="text-xs uppercase tracking-widest text-white/40 mb-2">Clues so far</div>
-        <div className="grid sm:grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-2">
           {players.map((p) => (
             <PlayerCard
               key={p.id}
@@ -501,10 +505,14 @@ function VotingPhase({ code, room, user, players, youAreHost }) {
 
   return (
     <div className="space-y-4">
-      <GlowCard className="p-4 flex items-center justify-between">
-        <div>
-          <div className="text-xs uppercase tracking-widest text-white/40">Voting time</div>
-          <div className="font-display font-bold text-white">Who's the infiltrator?</div>
+      <GlowCard className="p-3 xs:p-4 flex items-center justify-between gap-2 min-w-0">
+        <div className="min-w-0 flex-1">
+          <div className="text-[10px] xs:text-xs uppercase tracking-widest text-white/40">
+            Voting time
+          </div>
+          <div className="font-display font-bold text-white text-sm xs:text-base truncate">
+            Who's the infiltrator?
+          </div>
         </div>
         <CountdownTimer
           deadline={room.phaseEndsAt}
@@ -513,7 +521,7 @@ function VotingPhase({ code, room, user, players, youAreHost }) {
         />
       </GlowCard>
 
-      <div className="grid sm:grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-2">
         {alive.map((p) => {
           const isYou = p.id === user?.uid;
           const votes = room.votes
@@ -549,7 +557,7 @@ function VotingPhase({ code, room, user, players, youAreHost }) {
 function FloatingReactions({ room }) {
   const reactions = room.reactions || {};
   return (
-    <div className="fixed inset-0 pointer-events-none z-30">
+    <div className="fixed inset-0 pointer-events-none z-30 overflow-hidden">
       <AnimatePresence>
         {Object.entries(reactions).map(([uid, r]) => (
           <motion.div
@@ -559,11 +567,13 @@ function FloatingReactions({ room }) {
             exit={{ opacity: 0, y: -140 }}
             transition={{ duration: 1.6 }}
             style={{
-              left: `${15 + (uid.charCodeAt(0) % 70)}%`,
-              bottom: '20%',
+              // Clamp to a safe 20–80% band so emojis don't clip the edge on narrow phones.
+              left: `${20 + (uid.charCodeAt(0) % 60)}%`,
+              bottom: '22%',
               position: 'absolute',
+              transform: 'translateX(-50%)',
             }}
-            className="text-4xl"
+            className="text-3xl xs:text-4xl"
           >
             {r.emoji}
           </motion.div>

@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// NOTE: When deploying to GitHub Pages at https://USERNAME.github.io/one-among-us/
+// NOTE: When deploying to GitHub Pages at https://github.com/deepakgupta7403/one-among-us/
 // the `base` must match the repo name. Override at build time via VITE_BASE if needed.
 export default defineConfig({
   plugins: [react()],

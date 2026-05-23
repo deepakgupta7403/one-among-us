@@ -90,15 +90,15 @@ export default function LobbyPage() {
   }
 
   return (
-    <div className="min-h-screen px-4 py-6 sm:py-10 max-w-3xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
+    <div className="min-h-screen px-safe py-5 xs:py-6 sm:py-8 lg:py-10 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
+      <div className="flex items-center justify-between mb-5 sm:mb-6 gap-2">
         <button
           onClick={handleLeave}
-          className="text-sm text-white/60 hover:text-white px-3 py-1.5 rounded-full bg-white/5 border border-white/10"
+          className="shrink-0 text-xs xs:text-sm text-white/60 hover:text-white px-2.5 xs:px-3 py-1.5 rounded-full bg-white/5 border border-white/10"
         >
           ← Leave
         </button>
-        <div className="text-xs uppercase tracking-widest text-white/40">Lobby</div>
+        <div className="text-[10px] xs:text-xs uppercase tracking-widest text-white/40">Lobby</div>
       </div>
 
       <GlowCard animated className="p-6 sm:p-8 mb-5">
@@ -116,7 +116,7 @@ export default function LobbyPage() {
             </span>
           )}
         </div>
-        <div className="grid sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-2 sm:gap-3">
           <AnimatePresence>
             {players.map((p) => (
               <PlayerCard
@@ -137,7 +137,7 @@ export default function LobbyPage() {
 
       <GlowCard animated className="p-5 sm:p-6 mb-5">
         <h3 className="font-display font-bold text-lg text-white mb-3">Word pack</h3>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 2xl:grid-cols-8 gap-2">
           {PACK_LIST.map((pack) => {
             const active = (settings.pack || 'bollywood') === pack.id;
             return (
@@ -206,7 +206,7 @@ export default function LobbyPage() {
         </p>
       </GlowCard>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-3 mb-5">
         <SettingTile
           label="Clue secs"
           value={settings.clueSeconds || 20}
@@ -250,7 +250,7 @@ export default function LobbyPage() {
         <p className="text-xs text-white/50 mb-3">
           Optional — toggles add extra chaos. Some need a minimum player count.
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-3 gap-2">
           {Object.values(SPECIAL).map((key) => {
             const meta = SPECIAL_META[key];
             const active = !!settings.specialRoles?.[key];
@@ -270,22 +270,24 @@ export default function LobbyPage() {
                     : 'hover:bg-white/10'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xl">{meta.emoji}</span>
-                    <span className="font-display font-bold text-white text-sm">
+                <div className="flex items-center justify-between gap-2 min-w-0">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="text-xl shrink-0">{meta.emoji}</span>
+                    <span className="font-display font-bold text-white text-xs xs:text-sm truncate">
                       {meta.label}
                     </span>
                   </div>
                   <span
-                    className={`text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded ${
+                    className={`shrink-0 text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded ${
                       active ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/5 text-white/40'
                     }`}
                   >
                     {active ? 'on' : 'off'}
                   </span>
                 </div>
-                <p className="text-[11px] text-white/60 leading-snug mt-1">{meta.desc}</p>
+                <p className="text-[11px] text-white/60 leading-snug mt-1 break-words">
+                  {meta.desc}
+                </p>
                 {locked && (
                   <p className="text-[10px] text-yellow-300/70 mt-1">
                     Needs {meta.minPlayers}+ players
@@ -321,10 +323,12 @@ function RoleTile({ label, value, color, icon }) {
     purple: 'border-purple-400/30 bg-purple-500/10 text-purple-300',
   };
   return (
-    <div className={`rounded-2xl p-3 border-2 ${colors[color]}`}>
-      <div className="text-xl">{icon}</div>
-      <div className="text-[10px] uppercase tracking-widest opacity-80">{label}</div>
-      <div className="font-display font-extrabold text-2xl text-white">{value}</div>
+    <div className={`rounded-2xl p-2.5 xs:p-3 border-2 min-w-0 ${colors[color]}`}>
+      <div className="text-lg xs:text-xl">{icon}</div>
+      <div className="text-[9px] xs:text-[10px] uppercase tracking-wider opacity-80 truncate">
+        {label}
+      </div>
+      <div className="font-display font-extrabold text-xl xs:text-2xl text-white">{value}</div>
     </div>
   );
 }
@@ -335,23 +339,27 @@ function CounterTile({ label, value, color, icon, min, max, step = 1, disabled, 
     purple: 'border-purple-400/30 bg-purple-500/10',
   };
   return (
-    <div className={`relative rounded-2xl p-3 border-2 ${colors[color]}`}>
-      <div className="text-xl">{icon}</div>
-      <div className="text-[10px] uppercase tracking-widest text-white/70">{label}</div>
-      <div className="flex items-end justify-between">
-        <div className="font-display font-extrabold text-2xl text-white">{value}</div>
-        <div className="flex flex-col gap-0.5">
+    <div className={`relative rounded-2xl p-2.5 xs:p-3 border-2 min-w-0 ${colors[color]}`}>
+      <div className="text-lg xs:text-xl">{icon}</div>
+      <div className="text-[9px] xs:text-[10px] uppercase tracking-wider text-white/70 truncate">
+        {label}
+      </div>
+      <div className="flex items-end justify-between gap-1">
+        <div className="font-display font-extrabold text-xl xs:text-2xl text-white">{value}</div>
+        <div className="flex flex-col gap-0.5 shrink-0">
           <button
             disabled={disabled || value >= max}
             onClick={() => onChange(Math.min(max, value + step))}
-            className="text-xs px-1.5 rounded bg-white/10 hover:bg-white/20 text-white/80 disabled:opacity-20"
+            className="text-xs px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-white/80 disabled:opacity-20 leading-none"
+            aria-label={`Increase ${label}`}
           >
             ▲
           </button>
           <button
             disabled={disabled || value <= min}
             onClick={() => onChange(Math.max(min, value - step))}
-            className="text-xs px-1.5 rounded bg-white/10 hover:bg-white/20 text-white/80 disabled:opacity-20"
+            className="text-xs px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-white/80 disabled:opacity-20 leading-none"
+            aria-label={`Decrease ${label}`}
           >
             ▼
           </button>
@@ -363,23 +371,27 @@ function CounterTile({ label, value, color, icon, min, max, step = 1, disabled, 
 
 function SettingTile({ label, value, onChange, disabled, min, max, step }) {
   return (
-    <div className="rounded-2xl bg-white/5 border border-white/10 p-3 flex items-center justify-between">
-      <div>
-        <div className="text-[10px] uppercase tracking-widest text-white/50">{label}</div>
-        <div className="font-display font-bold text-xl text-white">{value}</div>
+    <div className="rounded-2xl bg-white/5 border border-white/10 p-2.5 xs:p-3 flex items-center justify-between gap-2 min-w-0">
+      <div className="min-w-0 flex-1">
+        <div className="text-[9px] xs:text-[10px] uppercase tracking-wider text-white/50 truncate">
+          {label}
+        </div>
+        <div className="font-display font-bold text-lg xs:text-xl text-white">{value}</div>
       </div>
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1 shrink-0">
         <button
           disabled={disabled || value >= max}
           onClick={() => onChange(Math.min(max, value + step))}
-          className="px-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 disabled:opacity-30"
+          className="px-2 py-0.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 disabled:opacity-30 leading-none"
+          aria-label={`Increase ${label}`}
         >
           ▲
         </button>
         <button
           disabled={disabled || value <= min}
           onClick={() => onChange(Math.max(min, value - step))}
-          className="px-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 disabled:opacity-30"
+          className="px-2 py-0.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 disabled:opacity-30 leading-none"
+          aria-label={`Decrease ${label}`}
         >
           ▼
         </button>

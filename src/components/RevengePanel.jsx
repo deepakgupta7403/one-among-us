@@ -34,7 +34,7 @@ export default function RevengePanel({ code, room, user }) {
         <CountdownTimer deadline={room.phaseEndsAt} label="Pick" total={20} />
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
         {targets.map((p) => (
           <Button
             key={p.id}

@@ -61,34 +61,34 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <main className="flex-1 flex flex-col items-center justify-center px-4 py-10 sm:py-16">
+      <main className="flex-1 flex flex-col items-center justify-center px-safe py-8 xs:py-10 sm:py-14 lg:py-20">
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center max-w-2xl mb-8"
+          className="text-center max-w-2xl lg:max-w-3xl xl:max-w-4xl mb-6 sm:mb-8 lg:mb-12"
         >
           <motion.div
             animate={{ rotate: [0, -6, 6, -3, 0] }}
             transition={{ repeat: Infinity, duration: 6 }}
-            className="text-6xl sm:text-7xl mb-3"
+            className="text-5xl xs:text-6xl sm:text-7xl lg:text-8xl mb-3"
           >
             🕵️
           </motion.div>
-          <h1 className="font-display font-extrabold text-5xl sm:text-7xl leading-none">
+          <h1 className="font-display font-extrabold text-fluid-hero leading-none">
             <span className="bg-desi-grad bg-clip-text text-transparent">One</span>{' '}
             <span className="text-white">Among</span>{' '}
             <span className="bg-cyber-grad bg-clip-text text-transparent">Us</span>
           </h1>
-          <p className="mt-4 text-lg sm:text-xl text-white/80 font-poppins">
+          <p className="mt-4 text-base xs:text-lg sm:text-xl lg:text-2xl text-white/80 font-poppins">
             Blend in. Don't get exposed.
           </p>
-          <p className="mt-2 text-sm text-white/60 max-w-md mx-auto">
+          <p className="mt-2 text-sm lg:text-base text-white/60 max-w-md lg:max-w-xl mx-auto">
             A desi social deduction party game. Get a secret word, give clues, vote out the
             imposter — or be the imposter and bluff your way through.
           </p>
         </motion.div>
 
-        <GlowCard animated className="w-full max-w-md p-6 sm:p-8 space-y-5">
+        <GlowCard animated className="w-full max-w-md sm:max-w-lg lg:max-w-xl p-5 xs:p-6 sm:p-8 space-y-5">
           <div>
             <label className="text-xs uppercase tracking-widest text-white/60">Your nickname</label>
             <div className="mt-1 flex gap-2">
@@ -137,7 +137,11 @@ export default function HomePage() {
                 onChange={(e) => setJoinCode(e.target.value.toUpperCase().slice(0, 6))}
                 placeholder="ABCDE"
                 maxLength={6}
-                className="flex-1 bg-ink-800 border border-white/10 rounded-2xl px-4 py-3 text-white text-center tracking-[0.4em] font-display font-bold text-xl placeholder-white/20 focus:border-neon-orange focus:outline-none focus:ring-2 focus:ring-neon-orange/40"
+                inputMode="text"
+                autoCapitalize="characters"
+                autoCorrect="off"
+                spellCheck={false}
+                className="min-w-0 flex-1 bg-ink-800 border border-white/10 rounded-2xl px-3 py-3 text-white text-center tracking-[0.2em] xs:tracking-[0.3em] font-display font-bold text-lg xs:text-xl placeholder-white/20 focus:border-neon-orange focus:outline-none focus:ring-2 focus:ring-neon-orange/40"
               />
               <Button onClick={handleJoin} loading={busy} variant="ghost" size="md">
                 Join →
@@ -152,22 +156,22 @@ export default function HomePage() {
           )}
         </GlowCard>
 
-        <div className="mt-8 grid sm:grid-cols-3 gap-3 max-w-3xl text-center">
+        <div className="mt-6 sm:mt-8 lg:mt-12 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-3xl lg:max-w-5xl text-center">
           {[
             { icon: '🎭', t: 'Pick a vibe', d: 'Bollywood, IPL, Memes, Food & more.' },
             { icon: '🎤', t: 'Give a clue', d: "One word. Don't be obvious." },
             { icon: '🗳️', t: 'Vote it out', d: 'Pakdo imposter ko before he wins.' },
           ].map((b) => (
-            <GlowCard key={b.t} className="p-4">
-              <div className="text-3xl mb-1">{b.icon}</div>
-              <div className="font-display font-bold text-white">{b.t}</div>
-              <div className="text-sm text-white/60">{b.d}</div>
+            <GlowCard key={b.t} className="p-4 lg:p-5">
+              <div className="text-3xl lg:text-4xl mb-1">{b.icon}</div>
+              <div className="font-display font-bold text-white lg:text-lg">{b.t}</div>
+              <div className="text-sm lg:text-base text-white/60">{b.d}</div>
             </GlowCard>
           ))}
         </div>
 
-        <p className="mt-10 text-xs text-white/40 text-center">
-          Best played with 3–10 friends. Mobile-first. Built with ❤️ for desi parties.
+        <p className="mt-8 lg:mt-12 text-xs lg:text-sm text-white/40 text-center">
+          Best played with 3–20 friends. Mobile-first. Built with ❤️ for desi parties.
         </p>
       </main>
     </div>

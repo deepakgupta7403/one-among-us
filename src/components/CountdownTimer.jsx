@@ -19,9 +19,13 @@ export default function CountdownTimer({ deadline, label, total }) {
   const danger = seconds <= 5;
 
   return (
-    <div className="flex flex-col items-center gap-1">
-      {label && <span className="text-xs uppercase tracking-widest text-white/60">{label}</span>}
-      <div className="relative w-20 h-20">
+    <div className="flex flex-col items-center gap-1 shrink-0">
+      {label && (
+        <span className="text-[10px] xs:text-xs uppercase tracking-widest text-white/60">
+          {label}
+        </span>
+      )}
+      <div className="relative w-14 h-14 xs:w-16 xs:h-16 sm:w-20 sm:h-20">
         <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="44" className="fill-none stroke-white/10" strokeWidth="8" />
           <motion.circle
@@ -41,7 +45,7 @@ export default function CountdownTimer({ deadline, label, total }) {
           key={seconds}
           initial={{ scale: 1.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          className={`absolute inset-0 flex items-center justify-center font-display font-bold text-2xl ${
+          className={`absolute inset-0 flex items-center justify-center font-display font-bold text-lg xs:text-xl sm:text-2xl ${
             danger ? 'text-red-400' : 'text-white'
           }`}
         >

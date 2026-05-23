@@ -28,12 +28,12 @@ export default function RoomCodeDisplay({ code }) {
 
   return (
     <div className="flex flex-col items-center gap-3">
-      <span className="text-xs uppercase tracking-[0.4em] text-white/60">Room Code</span>
+      <span className="text-[10px] xs:text-xs uppercase tracking-[0.3em] text-white/60">Room Code</span>
       <motion.button
         onClick={handleCopy}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className="relative font-display font-extrabold text-5xl sm:text-6xl tracking-[0.3em] bg-desi-grad bg-clip-text text-transparent select-all px-4 py-2"
+        className="relative font-display font-extrabold text-4xl xs:text-5xl sm:text-6xl tracking-[0.15em] xs:tracking-[0.2em] sm:tracking-[0.3em] bg-desi-grad bg-clip-text text-transparent select-all px-2 sm:px-4 py-2 max-w-full break-words"
         style={{ filter: 'drop-shadow(0 0 20px rgba(168,85,247,0.6))' }}
       >
         {code}

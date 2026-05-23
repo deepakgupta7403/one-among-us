@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "description": "One Among Us — a desi social deduction party game. Blend in. Don't get exposed.",
-  "homepage": "https://USERNAME.github.io/one-among-us",
+  "homepage": "https://github.com/deepakgupta7403/one-among-us",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

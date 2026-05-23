@@ -25,8 +25,8 @@ export default function PlayerCard({
       onClick={onClick}
       disabled={!onClick}
       className={clsx(
-        'relative w-full text-left rounded-2xl p-3 sm:p-4 border transition-colors',
-        'flex items-center gap-3',
+        'relative w-full min-w-0 text-left rounded-2xl p-2.5 xs:p-3 sm:p-4 border transition-colors',
+        'flex items-center gap-2 xs:gap-3',
         selected
           ? 'border-neon-orange bg-neon-orange/10 shadow-glow-orange'
           : isCurrentTurn
@@ -38,7 +38,7 @@ export default function PlayerCard({
       )}
     >
       <div className="relative shrink-0">
-        <div className="w-12 h-12 rounded-full bg-desi-grad flex items-center justify-center text-2xl shadow-glow">
+        <div className="w-10 h-10 xs:w-11 xs:h-11 sm:w-12 sm:h-12 rounded-full bg-desi-grad flex items-center justify-center text-xl xs:text-2xl shadow-glow">
           {player.emoji || '🕵️'}
         </div>
         {offline && (
@@ -58,23 +58,27 @@ export default function PlayerCard({
           </span>
         )}
       </div>
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="font-display font-bold text-white truncate">{player.name}</span>
+      <div className="flex-1 min-w-0 overflow-hidden">
+        <div className="flex items-center gap-1 xs:gap-1.5 flex-wrap">
+          <span className="font-display font-bold text-white truncate text-sm xs:text-base max-w-full">
+            {player.name}
+          </span>
           {isHost && <Tag color="orange">host</Tag>}
           {isYou && <Tag color="blue">you</Tag>}
-          {isGhost && <Tag color="purple">👻 ghost</Tag>}
+          {isGhost && <Tag color="purple">👻</Tag>}
           {!isGhost && player.eliminated && <Tag color="red">out</Tag>}
-          {isMrMeme && <Tag color="orange">🤡 meme</Tag>}
+          {isMrMeme && <Tag color="orange">🤡</Tag>}
         </div>
-        {showScore && <div className="text-sm text-white/60">Score: {player.score || 0}</div>}
+        {showScore && (
+          <div className="text-xs xs:text-sm text-white/60">Score: {player.score || 0}</div>
+        )}
       </div>
       {reactionEmoji && (
         <motion.span
           initial={{ scale: 0, y: 20 }}
           animate={{ scale: 1.2, y: 0 }}
           exit={{ scale: 0 }}
-          className="text-3xl"
+          className="text-2xl xs:text-3xl shrink-0"
         >
           {reactionEmoji}
         </motion.span>
@@ -83,7 +87,7 @@ export default function PlayerCard({
         <motion.span
           animate={{ rotate: [0, -10, 10, 0] }}
           transition={{ repeat: Infinity, duration: 1.5 }}
-          className="text-2xl"
+          className="text-xl xs:text-2xl shrink-0"
         >
           🎤
         </motion.span>

@@ -67,7 +67,7 @@ export default function RevealCard({ result, words, yourRole, players }) {
       <p className="text-white/80 text-lg mb-5">{headline}</p>
 
       {words && (
-        <div className="grid sm:grid-cols-2 gap-3 mt-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:gap-4 mt-4">
           <motion.div
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -95,7 +95,7 @@ export default function RevealCard({ result, words, yourRole, players }) {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.75 }}
-          className="mt-4 grid sm:grid-cols-2 gap-2"
+          className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"
         >
           {Object.entries(players)
             .filter(([, p]) => p.role === ROLE.UNDERCOVER || p.role === ROLE.MRWHITE)

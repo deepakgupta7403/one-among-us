@@ -12,11 +12,13 @@ export default function DiscussionPanel({ code, room, user }) {
   const total = room.settings?.discussionSeconds || 45;
 
   return (
-    <GlowCard animated className="p-5 sm:p-6">
-      <div className="flex items-center justify-between mb-3">
-        <div>
-          <div className="text-xs uppercase tracking-widest text-white/40">Discussion</div>
-          <h3 className="font-display font-bold text-xl text-white">Argue. Accuse. Defend. 🎤</h3>
+    <GlowCard animated className="p-4 xs:p-5 sm:p-6">
+      <div className="flex items-center justify-between gap-2 mb-3 min-w-0">
+        <div className="min-w-0 flex-1">
+          <div className="text-[10px] xs:text-xs uppercase tracking-widest text-white/40">Discussion</div>
+          <h3 className="font-display font-bold text-base xs:text-lg sm:text-xl text-white truncate">
+            Argue. Accuse. Defend. 🎤
+          </h3>
         </div>
         <CountdownTimer deadline={room.phaseEndsAt} label="Talk" total={total} />
       </div>
@@ -25,7 +27,10 @@ export default function DiscussionPanel({ code, room, user }) {
         the host can skip ahead.
       </p>
 
-      <motion.div layout className="grid sm:grid-cols-2 gap-2 mb-3">
+      <motion.div
+        layout
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-2 mb-3"
+      >
         {players.map((p) => (
           <PlayerCard
             key={p.id}

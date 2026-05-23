@@ -1,0 +1,1 @@
+import{j as o}from"./motion-D1Y34sDr.js";import{c as r,N as t}from"./index-DaQcrdQQ.js";function i(){const{code:e}=r();return o.jsx(t,{to:`/room/${(e||"").toUpperCase()}`,replace:!0})}export{i as default};

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"c:\\\\Users\\\\deepa\\\\.claude\\\\projects\\\\c--Users-deepa-VSProject-OneAmongUs\\\\memory\\\\\" 2>&1 | head -30)",
+      "Read(//c/Users/deepa/.claude/projects/c--Users-deepa-VSProject-OneAmongUs/**)",
+      "WebFetch(domain:www.yanstarstudio.com)"
+    ]
+  }
+}

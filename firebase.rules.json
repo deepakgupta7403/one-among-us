@@ -1,0 +1,24 @@
+{
+  "rules": {
+    "rooms": {
+      "$code": {
+        ".read": true,
+        ".write": true,
+        "code": {
+          ".validate": "newData.isString() && newData.val().length <= 8"
+        },
+        "players": {
+          "$uid": {
+            "name": { ".validate": "newData.isString() && newData.val().length <= 16" },
+            "score": { ".validate": "newData.isNumber()" }
+          }
+        },
+        "clues": {
+          "$uid": {
+            "text": { ".validate": "newData.isString() && newData.val().length <= 40" }
+          }
+        }
+      }
+    }
+  }
+}
